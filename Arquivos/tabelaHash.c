@@ -12,10 +12,10 @@ void matarProgramaFaltaMemoria() {
 struct aluno* getAluno1() {
     struct aluno* retorno = malloc(sizeof(struct aluno));
     if (!retorno) matarProgramaFaltaMemoria();
-    retorno->nome = malloc(sizeof("João Marcelo Sales Caboclo Ribeiro"));  // sizeof conta o \0
+    retorno->nome = malloc(sizeof("João Marcelo Sales Caboclo Ribeiro "));  // sizeof conta o \0
     if (!retorno->nome)
         matarProgramaFaltaMemoria();
-    retorno->nomeDinf = malloc(sizeof("jmscr"));
+    retorno->nomeDinf = malloc(sizeof("jmscr22"));
     if (!(retorno->nomeDinf))
         matarProgramaFaltaMemoria();
 
@@ -129,6 +129,11 @@ struct nodoHash* inserir(struct tabelaHash tabelaHash[], size_t tamTabela, int c
 
             atual = atual->prox;
         }
+
+        if (atual->chave == novo->chave){
+                free(novo);
+                return NULL;
+            }
 
         if (tabelaHash->Hash[pos]->chave > novo->chave){
             novo->prox = tabelaHash->Hash[pos];
